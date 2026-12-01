@@ -13,6 +13,9 @@
 // every element the brief requires (exact amounts of all seven
 // ingredients, kneading/proofing/frying steps with times and
 // temperatures, two topping variations, three fail-proof tips).
+// After writing, it reads the file back and compares it byte for byte
+// with the checked text, so what the judge reads is provably what
+// passed the checks — never a truncated or re-encoded copy.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -63,6 +66,9 @@ function check(recipe: string): void {
   }
   if (recipe !== recipe.trim()) {
     throw new Error("recipe has leading or trailing whitespace");
+  }
+  if (recipe.includes("\t")) {
+    throw new Error("recipe contains a tab character");
   }
   for (const [name, fragment] of REQUIRED) {
     if (!recipe.includes(fragment)) {
